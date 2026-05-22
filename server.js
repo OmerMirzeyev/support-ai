@@ -55,7 +55,11 @@ app.use(express.json());
 // Serve static frontend files from root folder
 app.use(express.static('.'));
 
-const DATA_DIR = path.resolve('data');
+// Vercel: writable data in /tmp (repo data/ is read-only)
+const REPO_DATA_DIR = path.resolve('data');
+const DATA_DIR = process.env.VERCEL
+  ? path.join('/tmp', 'supportai-data')
+  : REPO_DATA_DIR;
 const USERS_FILE = path.join(DATA_DIR, 'users.json');
 const TICKETS_FILE = path.join(DATA_DIR, 'tickets.json');
 const FAQ_FILE = path.join(DATA_DIR, 'faq.json');
@@ -77,45 +81,66 @@ async function readDataFile(filePath, defaultData = []) {
 
 // Helper to save file
 async function writeDataFile(filePath, data) {
-  try {
-    await fs.mkdir(path.dirname(filePath), { recursive: true });
-    await fs.writeFile(filePath, JSON.stringify(data, null, 2), 'utf-8');
-  } catch (error) {
-    console.error(`Error writing to ${filePath}:`, error);
-  }
+  await fs.mkdir(path.dirname(filePath), { recursive: true });
+  await fs.writeFile(filePath, JSON.stringify(data, null, 2), 'utf-8');
 }
 
 // Initialize Database from seed.json
 async function initDb() {
   try {
     await fs.mkdir(DATA_DIR, { recursive: true });
-    const seedPath = path.join(DATA_DIR, 'seed.json');
+    const seedPath = path.join(REPO_DATA_DIR, 'seed.json');
 
-    if (!existsSync(USERS_FILE) && existsSync(seedPath)) {
-      console.log('Database files missing. Initializing from seed.json...');
-      const seedRaw = await fs.readFile(seedPath, 'utf-8');
-      const seed = JSON.parse(seedRaw);
-
-      // Hash seed passwords
-      const hashedUsers = [];
-      for (const u of seed.users) {
-        const salt = await bcrypt.genSalt(10);
-        const hashedPassword = await bcrypt.hash(u.password, salt);
-        hashedUsers.push({ ...u, password: hashedPassword });
+    if (!existsSync(USERS_FILE)) {
+      if (existsSync(path.join(REPO_DATA_DIR, 'users.json'))) {
+        console.log('Copying bundled data files to writable storage...');
+        for (const file of ['users.json', 'tickets.json', 'faq.json', 'chats.json']) {
+          const src = path.join(REPO_DATA_DIR, file);
+          const dest = path.join(DATA_DIR, file);
+          if (existsSync(src) && !existsSync(dest)) {
+            await fs.copyFile(src, dest);
+          }
+        }
+        return;
       }
 
-      await writeDataFile(USERS_FILE, hashedUsers);
-      await writeDataFile(TICKETS_FILE, seed.tickets);
-      await writeDataFile(FAQ_FILE, seed.faq);
-      await writeDataFile(CHATS_FILE, []);
-      console.log('Database successfully initialized.');
-    } else {
-      console.log('Database files already exist or seed.json not found.');
+      if (existsSync(seedPath)) {
+        console.log('Database files missing. Initializing from seed.json...');
+        const seedRaw = await fs.readFile(seedPath, 'utf-8');
+        const seed = JSON.parse(seedRaw);
+
+        const hashedUsers = [];
+        for (const u of seed.users) {
+          const salt = await bcrypt.genSalt(10);
+          const hashedPassword = await bcrypt.hash(u.password, salt);
+          hashedUsers.push({ ...u, password: hashedPassword });
+        }
+
+        await writeDataFile(USERS_FILE, hashedUsers);
+        await writeDataFile(TICKETS_FILE, seed.tickets);
+        await writeDataFile(FAQ_FILE, seed.faq);
+        await writeDataFile(CHATS_FILE, []);
+        console.log('Database successfully initialized.');
+      } else {
+        console.log('No seed.json found; starting with empty database.');
+        await writeDataFile(USERS_FILE, []);
+        await writeDataFile(TICKETS_FILE, []);
+        await writeDataFile(FAQ_FILE, []);
+        await writeDataFile(CHATS_FILE, []);
+      }
     }
   } catch (error) {
     console.error('Database initialization failed:', error);
+    throw error;
   }
 }
+
+const dbReady = initDb();
+app.use((req, res, next) => {
+  dbReady.then(() => next()).catch(() => {
+    res.status(503).json({ message: 'Database is not ready. Try again in a moment.' });
+  });
+});
 
 // Authenticate Middleware
 function authenticateToken(req, res, next) {
@@ -186,7 +211,14 @@ app.post('/api/auth/register', async (req, res) => {
   };
 
   users.push(newUser);
-  await writeDataFile(USERS_FILE, users);
+  try {
+    await writeDataFile(USERS_FILE, users);
+  } catch (error) {
+    console.error('Register save failed:', error);
+    return res.status(503).json({
+      message: 'Could not save account on server storage. Redeploy with API enabled or use Render/Railway.',
+    });
+  }
 
   const token = jwt.sign(
     { id: newUser.id, name: newUser.name, email: newUser.email, phone: newUser.phone, role: newUser.role },
@@ -712,8 +744,16 @@ app.get('/api/dashboard/stats', authenticateToken, requireSuperAdmin, async (req
   });
 });
 
-// Start Server
-app.listen(PORT, async () => {
-  console.log(`Server is running on http://localhost:${PORT}`);
-  await initDb();
-});
+// Start Server (local). Vercel uses api/index.js export.
+export default app;
+
+if (!process.env.VERCEL) {
+  dbReady.then(() => {
+    app.listen(PORT, () => {
+      console.log(`Server is running on http://localhost:${PORT}`);
+    });
+  }).catch((err) => {
+    console.error('Failed to start:', err);
+    process.exit(1);
+  });
+}

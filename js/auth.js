@@ -85,7 +85,18 @@ async function parseAuthResponse(response) {
   if (contentType.includes('application/json')) {
     return response.json();
   }
-  return {};
+  const text = await response.text();
+  if (response.status === 404) {
+    return {
+      message: 'API tapılmadı. Deploy zamanı Node server (api/index.js) aktiv olmalıdır.',
+    };
+  }
+  if (response.status >= 500) {
+    return {
+      message: text?.slice(0, 200) || 'Server xətası. Vercel Functions loglarına baxın.',
+    };
+  }
+  return { message: text?.slice(0, 200) || 'Server cavab vermədi' };
 }
 
 function showAuthError(errorBox, errorMsg, submitBtn, defaultLabel, message) {
@@ -144,7 +155,7 @@ export function initLogin() {
       window.location.hash = '#/';
     } catch (err) {
       const message = err.message === 'Failed to fetch'
-        ? 'Cannot reach server. Run npm start and open http://localhost:3000'
+        ? 'Serverə qoşula bilmədi. API deploy olunmayıb və ya server işləmir.'
         : (err.message || 'Invalid credentials');
       showAuthError(errorBox, errorMsg, submitBtn, 'Sign In', message);
     }
@@ -277,7 +288,7 @@ export function initRegister() {
       window.location.hash = '#/';
     } catch (err) {
       const message = err.message === 'Failed to fetch'
-        ? 'Cannot reach server. Run npm start and open http://localhost:3000'
+        ? 'Serverə qoşula bilmədi. API deploy olunmayıb — vercel.json və api/index.js push edib yenidən deploy edin.'
         : (err.message || 'Registration failed');
       showAuthError(errorBox, errorMsg, submitBtn, 'Create Account', message);
     }
