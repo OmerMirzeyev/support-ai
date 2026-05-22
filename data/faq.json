@@ -1,0 +1,80 @@
+[
+  {
+    "id": 1,
+    "category": "General",
+    "question": "What is SupportAI and how does it work?",
+    "answer": "SupportAI is an AI-powered customer support platform that uses advanced natural language processing to provide intelligent, automated customer support. It includes features like AI chatbot, smart FAQ, complaint analysis, and a comprehensive ticket management system. Our AI learns from interactions to continuously improve response quality."
+  },
+  {
+    "id": 2,
+    "category": "General",
+    "question": "How do I get started with SupportAI?",
+    "answer": "Getting started is simple! Just create an account, configure your support channels, customize the AI chatbot responses for your business, and integrate it into your website or app. Our setup wizard will guide you through every step. You can be up and running in less than 15 minutes."
+  },
+  {
+    "id": 3,
+    "category": "Pricing",
+    "question": "What pricing plans are available?",
+    "answer": "We offer three flexible plans: Starter ($29/month) for small businesses with up to 500 chats, Professional ($79/month) with unlimited chats and advanced analytics, and Enterprise (custom pricing) with dedicated support and SLA guarantees. All plans include a 14-day free trial with no credit card required."
+  },
+  {
+    "id": 4,
+    "category": "Pricing",
+    "question": "Can I cancel my subscription anytime?",
+    "answer": "Yes, you can cancel your subscription at any time from your account settings. If you cancel within the first 30 days, you'll receive a full refund. After 30 days, your subscription will remain active until the end of your current billing period. No hidden fees or long-term contracts."
+  },
+  {
+    "id": 5,
+    "category": "Technical",
+    "question": "Does SupportAI support multiple languages?",
+    "answer": "Yes! SupportAI supports over 50 languages including English, Azerbaijani, Turkish, Russian, German, French, Spanish, and Arabic. Our AI automatically detects the customer's language and responds accordingly. You can also manually set preferred languages for your support channels."
+  },
+  {
+    "id": 6,
+    "category": "Technical",
+    "question": "How does the AI chatbot handle complex queries?",
+    "answer": "Our AI chatbot uses advanced NLP models to understand context, intent, and sentiment. For complex queries it cannot resolve, it seamlessly transfers the conversation to a human agent with full context preserved. The transfer is smooth and the customer doesn't need to repeat any information."
+  },
+  {
+    "id": 7,
+    "category": "Technical",
+    "question": "Can I integrate SupportAI with my existing tools?",
+    "answer": "Absolutely! SupportAI integrates with popular tools including Slack, Microsoft Teams, Zendesk, Salesforce, HubSpot, WhatsApp Business, and more. We also provide a comprehensive REST API and webhooks for custom integrations. Our documentation covers every integration in detail."
+  },
+  {
+    "id": 8,
+    "category": "Account",
+    "question": "How do I reset my password?",
+    "answer": "To reset your password, go to the login page and click \"Forgot Password.\" Enter your registered email address, and you'll receive a reset link within minutes. For security, the link expires after 24 hours. You can also change your password anytime from Account Settings > Security."
+  },
+  {
+    "id": 9,
+    "category": "Account",
+    "question": "How can I upgrade or downgrade my plan?",
+    "answer": "You can change your plan anytime from Account Settings > Subscription. When upgrading, you'll be charged the prorated difference immediately. When downgrading, the new plan takes effect at the start of your next billing cycle. All your data and settings are preserved during plan changes."
+  },
+  {
+    "id": 10,
+    "category": "Security",
+    "question": "How secure is my data on SupportAI?",
+    "answer": "Security is our top priority. We use AES-256 encryption for data at rest, TLS 1.3 for data in transit, and SOC 2 Type II certified infrastructure. We also offer GDPR and CCPA compliance tools, two-factor authentication, SSO support, and regular security audits. Your data is stored in ISO 27001 certified data centers."
+  },
+  {
+    "id": 11,
+    "category": "Security",
+    "question": "Does SupportAI comply with GDPR?",
+    "answer": "Yes, SupportAI is fully GDPR compliant. We provide data processing agreements, respect the right to be forgotten, and allow complete data export. Our privacy controls let you configure data retention policies, consent management, and cookie preferences for your customers."
+  },
+  {
+    "id": 12,
+    "category": "Support",
+    "question": "What support options are available if I need help?",
+    "answer": "We offer multiple support channels: 24/7 AI chatbot support, email support (response within 4 hours), live chat with human agents during business hours, comprehensive documentation and video tutorials, and a community forum. Enterprise customers get a dedicated account manager and priority support with SLA."
+  },
+  {
+    "id": 13,
+    "category": "Hell",
+    "question": "nece girey",
+    "answer": "bele"
+  }
+]

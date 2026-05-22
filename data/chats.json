@@ -1,0 +1,43 @@
+[
+  {
+    "userId": "u-1",
+    "messages": [
+      {
+        "id": 1,
+        "type": "bot",
+        "text": "Hello! 👋 Welcome to SupportAI. I'm your intelligent assistant. How can I help you today, Admin User?",
+        "time": "10:00 AM"
+      },
+      {
+        "id": 2,
+        "type": "bot",
+        "text": "You can ask me about our products, get help with your account, report issues, or request a human agent at any time.",
+        "time": "10:00 AM"
+      },
+      {
+        "id": 3,
+        "type": "user",
+        "text": "Please connect me with a human agent",
+        "time": "10:21 PM"
+      },
+      {
+        "id": 4,
+        "type": "bot",
+        "text": "Of course! I'll transfer you to a human agent right away. 🔄\n\nPlease hold on while I connect you...\n\n*Estimated wait time: 2-3 minutes*\n\nIn the meantime, is there anything else I can prepare for the agent?",
+        "time": "10:21 PM"
+      },
+      {
+        "id": 5,
+        "type": "user",
+        "text": "I want to request a refund",
+        "time": "10:22 PM"
+      },
+      {
+        "id": 6,
+        "type": "bot",
+        "text": "I understand you'd like to request a refund. Our refund policy covers:\n\n✅ Full refund within 30 days\n✅ Pro-rated refund after 30 days\n\nTo process your refund, I'll need your order number. You can also create a ticket at the Ticket System page for faster processing.",
+        "time": "10:22 PM"
+      }
+    ]
+  }
+]

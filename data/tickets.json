@@ -1,0 +1,226 @@
+[
+  {
+    "id": "TKT-1007",
+    "subject": "Hesab",
+    "description": "hesabimi qaytarin nolar",
+    "category": "Technical",
+    "priority": "medium",
+    "status": "solved",
+    "customer": "Omer",
+    "email": "omer@gmail.com",
+    "created": "2026-05-21T17:58:38.657Z",
+    "updated": "2026-05-21T17:59:58.972Z",
+    "history": [
+      {
+        "action": "Ticket created",
+        "time": "5/21/2026, 9:58:38 PM",
+        "icon": "fa-plus",
+        "color": "info"
+      },
+      {
+        "action": "Status changed to In Progress",
+        "time": "5/21/2026, 9:59:06 PM",
+        "icon": "fa-spinner",
+        "color": "warning"
+      },
+      {
+        "action": "Marked as solved",
+        "time": "5/21/2026, 9:59:58 PM",
+        "icon": "fa-check",
+        "color": "success"
+      }
+    ]
+  },
+  {
+    "id": "TKT-1001",
+    "subject": "Unable to login to my account",
+    "description": "I keep getting an \"Invalid credentials\" error even though I'm sure my password is correct.",
+    "category": "Account",
+    "priority": "high",
+    "status": "closed",
+    "customer": "John Doe",
+    "email": "john@example.com",
+    "created": "2026-05-20T10:30:00",
+    "updated": "2026-05-21T18:00:04.463Z",
+    "history": [
+      {
+        "action": "Ticket created",
+        "time": "2026-05-20 10:30",
+        "icon": "fa-plus",
+        "color": "info"
+      },
+      {
+        "action": "Ticket closed",
+        "time": "5/21/2026, 10:00:04 PM",
+        "icon": "fa-times-circle",
+        "color": "error"
+      }
+    ]
+  },
+  {
+    "id": "TKT-1002",
+    "subject": "Billing discrepancy on invoice #4521",
+    "description": "I was charged $79 instead of $29 for my Starter plan subscription. Please review and correct.",
+    "category": "Billing",
+    "priority": "high",
+    "status": "closed",
+    "customer": "Sarah Miller",
+    "email": "sarah@example.com",
+    "created": "2026-05-19T14:15:00",
+    "updated": "2026-05-21T18:00:06.061Z",
+    "history": [
+      {
+        "action": "Ticket created",
+        "time": "2026-05-19 14:15",
+        "icon": "fa-plus",
+        "color": "info"
+      },
+      {
+        "action": "Assigned to Agent Smith",
+        "time": "2026-05-19 14:30",
+        "icon": "fa-user",
+        "color": "warning"
+      },
+      {
+        "action": "Agent reviewing billing records",
+        "time": "2026-05-20 09:00",
+        "icon": "fa-spinner",
+        "color": "warning"
+      },
+      {
+        "action": "Ticket closed",
+        "time": "5/21/2026, 10:00:06 PM",
+        "icon": "fa-times-circle",
+        "color": "error"
+      }
+    ]
+  },
+  {
+    "id": "TKT-1003",
+    "subject": "Feature request: Export chat history",
+    "description": "It would be great to have an option to export chat conversations as PDF or CSV for record keeping.",
+    "category": "Feature Request",
+    "priority": "low",
+    "status": "open",
+    "customer": "Alex Chen",
+    "email": "alex@example.com",
+    "created": "2026-05-18T09:45:00",
+    "updated": "2026-05-18T09:45:00",
+    "history": [
+      {
+        "action": "Ticket created",
+        "time": "2026-05-18 09:45",
+        "icon": "fa-plus",
+        "color": "info"
+      }
+    ]
+  },
+  {
+    "id": "TKT-1004",
+    "subject": "App crashes on iOS 17 settings page",
+    "description": "The mobile app crashes whenever I navigate to the Settings > Notifications page. iPhone 14 Pro, iOS 17.4.",
+    "category": "Technical",
+    "priority": "medium",
+    "status": "in-progress",
+    "customer": "Maria Garcia",
+    "email": "maria@example.com",
+    "created": "2026-05-17T16:20:00",
+    "updated": "2026-05-19T11:00:00",
+    "history": [
+      {
+        "action": "Ticket created",
+        "time": "2026-05-17 16:20",
+        "icon": "fa-plus",
+        "color": "info"
+      },
+      {
+        "action": "Assigned to Dev Team",
+        "time": "2026-05-17 17:00",
+        "icon": "fa-code",
+        "color": "warning"
+      },
+      {
+        "action": "Bug reproduced and logged",
+        "time": "2026-05-18 10:00",
+        "icon": "fa-bug",
+        "color": "error"
+      },
+      {
+        "action": "Fix in development",
+        "time": "2026-05-19 11:00",
+        "icon": "fa-wrench",
+        "color": "warning"
+      }
+    ]
+  },
+  {
+    "id": "TKT-1005",
+    "subject": "Great experience with support team",
+    "description": "Just wanted to say thanks for the quick resolution of my issue last week. Agent Sarah was incredibly helpful!",
+    "category": "Feedback",
+    "priority": "low",
+    "status": "solved",
+    "customer": "David Kim",
+    "email": "david@example.com",
+    "created": "2026-05-16T12:00:00",
+    "updated": "2026-05-16T14:00:00",
+    "history": [
+      {
+        "action": "Ticket created",
+        "time": "2026-05-16 12:00",
+        "icon": "fa-plus",
+        "color": "info"
+      },
+      {
+        "action": "Acknowledged by team",
+        "time": "2026-05-16 12:30",
+        "icon": "fa-heart",
+        "color": "success"
+      },
+      {
+        "action": "Marked as resolved",
+        "time": "2026-05-16 14:00",
+        "icon": "fa-check",
+        "color": "success"
+      }
+    ]
+  },
+  {
+    "id": "TKT-1006",
+    "subject": "Request to delete my account",
+    "description": "I would like to delete my account and all associated data per GDPR. Please process this as soon as possible.",
+    "category": "Account",
+    "priority": "medium",
+    "status": "closed",
+    "customer": "Emma Wilson",
+    "email": "emma@example.com",
+    "created": "2026-05-14T08:30:00",
+    "updated": "2026-05-15T16:00:00",
+    "history": [
+      {
+        "action": "Ticket created",
+        "time": "2026-05-14 08:30",
+        "icon": "fa-plus",
+        "color": "info"
+      },
+      {
+        "action": "GDPR request logged",
+        "time": "2026-05-14 09:00",
+        "icon": "fa-shield-halved",
+        "color": "warning"
+      },
+      {
+        "action": "Data deletion processed",
+        "time": "2026-05-15 14:00",
+        "icon": "fa-trash",
+        "color": "error"
+      },
+      {
+        "action": "Ticket closed",
+        "time": "2026-05-15 16:00",
+        "icon": "fa-check-double",
+        "color": "success"
+      }
+    ]
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "u-1",
+    "name": "Admin User",
+    "email": "admin@supportai.com",
+    "password": "$2a$10$jcM0y9RPPvRuNqKc3lKfDOdIpbWShxGPEBbAfkWLLGu.32.9vJqYy",
+    "phone": "994503094773",
+    "role": "super_admin"
+  },
+  {
+    "id": "u-9",
+    "name": "Support Admin",
+    "email": "support@supportai.com",
+    "password": "$2a$10$jcM0y9RPPvRuNqKc3lKfDOdIpbWShxGPEBbAfkWLLGu.32.9vJqYy",
+    "phone": "994501234567",
+    "role": "admin"
+  },
+  {
+    "id": "u-8",
+    "name": "Omer",
+    "email": "omer1@gmail.com",
+    "password": "$2a$10$Mo2zBiP1zyzPqzLngCr/QOwpmZKN6ZOSgPvg2L5HXFCXqO3y/kGOa",
+    "phone": "994554428554",
+    "role": "user"
+  },
+  {
+    "id": "u-4",
+    "name": "Qurban12",
+    "email": "qurban1@gmail.com",
+    "password": "$2a$10$zPLuNwDVd4fgvGFeG30Br.EUEEGTqVI0vQVVZvMbm8S6AdFvIoukW",
+    "phone": "994506736232",
+    "role": "user"
+  }
+]
