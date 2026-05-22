@@ -54,7 +54,8 @@ export function formatSupportMessage({ userName, userEmail, userPhone, message, 
   return lines.join('\n');
 }
 
-export async function notifySupportViaWhatsApp({ user, message, type = 'Support Message' }) {
+/** Opens WhatsApp only when openWindow is true (e.g. explicit user action). */
+export async function notifySupportViaWhatsApp({ user, message, type = 'Support Message', openWindow = false }) {
   const phone = await fetchSupportPhone();
   if (!phone) {
     console.warn('Support WhatsApp number is not configured');
@@ -72,8 +73,10 @@ export async function notifySupportViaWhatsApp({ user, message, type = 'Support 
   const url = buildWhatsAppUrl(phone, text);
   if (!url) return false;
 
-  window.open(url, 'supportai_whatsapp');
-  return true;
+  if (openWindow) {
+    window.open(url, 'supportai_whatsapp');
+  }
+  return url;
 }
 
 export async function updateWhatsAppFab(userMessage = '') {

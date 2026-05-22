@@ -39,5 +39,70 @@
         "time": "10:22 PM"
       }
     ]
+  },
+  {
+    "userId": "u-8",
+    "messages": [
+      {
+        "id": 1,
+        "type": "bot",
+        "text": "Hello! 👋 Welcome to SupportAI. I'm your intelligent assistant. How can I help you today, Omer?",
+        "time": "10:00 AM"
+      },
+      {
+        "id": 2,
+        "type": "bot",
+        "text": "You can ask me about our products, get help with your account, report issues, or request a human agent at any time.",
+        "time": "10:00 AM"
+      },
+      {
+        "id": 3,
+        "type": "user",
+        "text": "salam",
+        "time": "11:57 PM"
+      },
+      {
+        "id": 4,
+        "type": "bot",
+        "text": "Hello there! 😊 How can I assist you today?",
+        "time": "11:57 PM"
+      },
+      {
+        "id": 5,
+        "type": "user",
+        "text": ".",
+        "time": "11:57 PM"
+      },
+      {
+        "id": 6,
+        "type": "bot",
+        "text": "I understand! Let me look into that for you. While I process this, feel free to browse our Smart FAQ section for instant answers, or I can create a support ticket for you.",
+        "time": "11:57 PM"
+      },
+      {
+        "id": 7,
+        "type": "user",
+        "text": "salam",
+        "time": "11:58 PM"
+      },
+      {
+        "id": 8,
+        "type": "bot",
+        "text": "Hi! Welcome to SupportAI. I'm ready to help!",
+        "time": "11:58 PM"
+      },
+      {
+        "id": 9,
+        "type": "user",
+        "text": "salam",
+        "time": "12:00 AM"
+      },
+      {
+        "id": 10,
+        "type": "bot",
+        "text": "Hello there! 😊 How can I assist you today?",
+        "time": "12:00 AM"
+      }
+    ]
   }
 ]

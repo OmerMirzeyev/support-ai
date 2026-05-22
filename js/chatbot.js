@@ -3,9 +3,6 @@
 // ============================================
 
 import { showToast, apiFetch } from './app.js';
-import { getUser } from './auth.js';
-import { notifySupportViaWhatsApp } from './whatsapp.js';
-
 let chatMessages = [];
 
 function getTimeNow() {
@@ -206,16 +203,6 @@ async function sendMessage(text) {
     // Show rating after 5 messages
     if (chatMessages.length >= 6 && !document.querySelector('.chat-rating')) {
       showChatRating();
-    }
-
-    const user = getUser();
-    const sent = await notifySupportViaWhatsApp({
-      user,
-      message: text,
-      type: 'AI Chatbot',
-    });
-    if (sent) {
-      showToast('Support message sent to WhatsApp', 'success');
     }
   } catch (err) {
     hideTyping();

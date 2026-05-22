@@ -1,7 +1,5 @@
 import { showToast, apiFetch } from './app.js';
 import { getUser } from './auth.js';
-import { notifySupportViaWhatsApp } from './whatsapp.js';
-
 let tickets = [];
 let activeFilter = 'all';
 let selectedTicket = null;
@@ -454,17 +452,6 @@ export async function initTickets() {
 
       createModal.classList.remove('active');
       showToast(`Ticket ${newTicket.id} created successfully!`, 'success');
-
-      const user = getUser();
-      const ticketText = [
-        `Ticket: ${newTicket.id}`,
-        `Subject: ${subject}`,
-        `Category: ${category}`,
-        `Priority: ${priority}`,
-        '',
-        description,
-      ].join('\n');
-      await notifySupportViaWhatsApp({ user, message: ticketText, type: 'Support Ticket' });
 
       renderTicketList();
       updateFilterCounts();
